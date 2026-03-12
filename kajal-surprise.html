@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kajal ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* pages */
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+/* buttons */
+
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+}
+
+.next{background:white;color:#ff2d55;}
+
+#yes{background:#ff2d55;color:white;}
+#no{background:white;color:black;position:absolute;}
+
+/* images */
+
+img{
+width:260px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+margin-bottom:20px;
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* mini game */
+
+#gameHeart{
+font-size:60px;
+cursor:pointer;
+position:absolute;
+}
+
+/* fireworks */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="p1">
+<h1>Hey Kajal ❤️</h1>
+<p>I made something special for you...</p>
+<button onclick="start()">Start Surprise</button>
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="p2">
+<img src="photo1.jpg">
+<h2>You are the most beautiful part of my life ❤️</h2>
+<button class="next" onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="p3">
+<h2>Every moment with you feels magical ✨</h2>
+<p>You make my days brighter and my heart happier.</p>
+<button class="next" onclick="next(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="p4">
+<h2>One more thing...</h2>
+<p>I feel lucky to have someone like you.</p>
+<p>You are my happiness ❤️</p>
+<button class="next" onclick="next(5)">Next</button>
+</div>
+
+<!-- PAGE 5 HUG PHOTO -->
+
+<div class="page" id="p5">
+<img src="hug.jpg">
+<h2>This moment means everything to me ❤️</h2>
+<button class="next" onclick="next(6)">Next</button>
+</div>
+
+<!-- PAGE 6 MINI GAME -->
+
+<div class="page" id="p6">
+<h2>Catch the heart 5 times ❤️</h2>
+<div id="gameHeart">❤️</div>
+<p id="score">Score: 0</p>
+</div>
+
+<!-- PAGE 7 -->
+
+<div class="page" id="p7">
+<h2>I have one question...</h2>
+<button class="next" onclick="next(8)">Continue</button>
+</div>
+
+<!-- PAGE 8 FINAL -->
+
+<div class="page" id="p8">
+<h1>Will you be mine forever? 💍</h1>
+<button id="yes" onclick="yes()">YES ❤️</button>
+<button id="no">NO 🙈</button>
+</div>
+
+<canvas id="fire"></canvas>
+
+<script>
+
+/* start */
+
+function start(){
+document.getElementById("music").play();
+next(2);
+}
+
+/* pages */
+
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+
+/* floating hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* mini game */
+
+let heart=document.getElementById("gameHeart");
+let score=0;
+
+function moveHeart(){
+heart.style.left=Math.random()*80+"vw";
+heart.style.top=Math.random()*80+"vh";
+}
+
+heart.onclick=function(){
+
+score++;
+
+document.getElementById("score").innerHTML="Score: "+score;
+
+moveHeart();
+
+if(score>=5){
+next(7);
+}
+
+}
+
+moveHeart();
+
+/* running NO button */
+
+let no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+no.style.left=Math.random()*80+"vw";
+no.style.top=Math.random()*80+"vh";
+});
+
+/* yes fireworks */
+
+function yes(){
+startFireworks();
+}
+
+/* fireworks */
+
+let canvas=document.getElementById("fire");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<100;i++){
+
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+vx:(Math.random()-0.5)*8,
+vy:(Math.random()-0.5)*8,
+life:100
+});
+
+}
+
+},600);
+
+animate();
+
+}
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.fillStyle="white";
+ctx.fillRect(p.x,p.y,3,3);
+});
+
+particles=particles.filter(p=>p.life>0);
+
+}
+
+</script>
+
+</body>
+</html>
